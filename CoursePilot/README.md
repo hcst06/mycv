@@ -2,7 +2,7 @@
 
 用于 Python、Flask 和 HTML 实训的 Windows 桌面工作台。学生可以在同一个窗口管理课程文件、读课堂笔记、按 F5 运行程序，也可以让 AI 对照整个项目提出并应用多文件修改。
 
-[下载适用于 Windows 的完整包（23.8 MiB）](https://github.com/hcst06/mycv/releases/download/coursepilot-v1.6/CoursePilot-Windows-v1.6.zip) · [发布记录](https://github.com/hcst06/mycv/releases/tag/coursepilot-v1.6) · [开发与 AI 接手说明](AGENTS.md) · [使用说明](使用说明.txt)
+[下载适用于 Windows 的完整包（23.8 MiB）](https://raw.githubusercontent.com/hcst06/mycv/coursepilot-v1.6/CoursePilot/releases/CoursePilot-Windows-v1.6.zip) · [发布记录](https://github.com/hcst06/mycv/releases/tag/coursepilot-v1.6) · [开发与 AI 接手说明](AGENTS.md) · [使用说明](使用说明.txt)
 
 ## 第一次使用
 
