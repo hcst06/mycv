@@ -1,0 +1,136 @@
+{
+  "platforms": {
+    "legacy": {
+      "arch": "win32",
+      "md5": "659adf421e90fba0f56a9631f79e70fb",
+      "sha256": "760dc79bcb434ee80b1001a30bb6f798287881851bac6d8137867894d40ef1fc",
+      "url": "https://www.python.org/ftp/python/3.8.10/python-3.8.10-embed-win32.zip",
+      "version": "3.8.10",
+      "wheels": [
+        "flask-3.0.3-py3-none-any.whl",
+        "flask_sqlalchemy-3.1.1-py3-none-any.whl",
+        "jinja2-3.1.6-py3-none-any.whl",
+        "MarkupSafe-2.1.5-cp38-cp38-win32.whl",
+        "sqlalchemy-2.0.44-py3-none-any.whl",
+        "werkzeug-3.0.6-py3-none-any.whl",
+        "blinker-1.8.2-py3-none-any.whl",
+        "click-8.1.8-py3-none-any.whl",
+        "colorama-0.4.6-py2.py3-none-any.whl",
+        "greenlet-3.1.1-cp38-cp38-win32.whl",
+        "importlib_metadata-8.5.0-py3-none-any.whl",
+        "itsdangerous-2.2.0-py3-none-any.whl",
+        "typing_extensions-4.13.2-py3-none-any.whl",
+        "waitress-3.0.0-py3-none-any.whl",
+        "zipp-3.20.2-py3-none-any.whl"
+      ]
+    },
+    "modern": {
+      "arch": "amd64",
+      "md5": "fe8ef205f2e9c3ba44d0cf9954e1abd3",
+      "sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3",
+      "url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip",
+      "version": "3.12.10",
+      "wheels": [
+        "flask-3.1.3-py3-none-any.whl",
+        "flask_sqlalchemy-3.1.1-py3-none-any.whl",
+        "jinja2-3.1.6-py3-none-any.whl",
+        "markupsafe-3.0.3-cp312-cp312-win_amd64.whl",
+        "sqlalchemy-2.0.44-py3-none-any.whl",
+        "werkzeug-3.1.4-py3-none-any.whl",
+        "blinker-1.9.0-py3-none-any.whl",
+        "click-8.1.8-py3-none-any.whl",
+        "colorama-0.4.6-py2.py3-none-any.whl",
+        "greenlet-3.1.1-cp312-cp312-win_amd64.whl",
+        "itsdangerous-2.2.0-py3-none-any.whl",
+        "typing_extensions-4.13.2-py3-none-any.whl",
+        "waitress-3.0.2-py3-none-any.whl"
+      ]
+    }
+  },
+  "wheels": {
+    "MarkupSafe-2.1.5-cp38-cp38-win32.whl": {
+      "sha256": "daa4ee5a243f0f20d528d939d06670a298dd39b1ad5f8a72a4275124a7819eff",
+      "url": "https://files.pythonhosted.org/packages/bf/f3/ecb00fc8ab02b7beae8699f34db9357ae49d9f21d4d3de6f305f34fa949e/MarkupSafe-2.1.5-cp38-cp38-win32.whl"
+    },
+    "blinker-1.8.2-py3-none-any.whl": {
+      "sha256": "1779309f71bf239144b9399d06ae925637cf6634cf6bd131104184531bf67c01",
+      "url": "https://files.pythonhosted.org/packages/bb/2a/10164ed1f31196a2f7f3799368a821765c62851ead0e630ab52b8e14b4d0/blinker-1.8.2-py3-none-any.whl"
+    },
+    "blinker-1.9.0-py3-none-any.whl": {
+      "sha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc",
+      "url": "https://files.pythonhosted.org/packages/10/cb/f2ad4230dc2eb1a74edf38f1a38b9b52277f75bef262d8908e60d957e13c/blinker-1.9.0-py3-none-any.whl"
+    },
+    "click-8.1.8-py3-none-any.whl": {
+      "sha256": "63c132bbbed01578a06712a2d1f497bb62d9c1c0d329b7903a866228027263b2",
+      "url": "https://files.pythonhosted.org/packages/7e/d4/7ebdbd03970677812aac39c869717059dbb71a4cfc033ca6e5221787892c/click-8.1.8-py3-none-any.whl"
+    },
+    "colorama-0.4.6-py2.py3-none-any.whl": {
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+      "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl"
+    },
+    "flask-3.0.3-py3-none-any.whl": {
+      "sha256": "34e815dfaa43340d1d15a5c3a02b8476004037eb4840b34910c6e21679d288f3",
+      "url": "https://files.pythonhosted.org/packages/61/80/ffe1da13ad9300f87c93af113edd0638c75138c42a0994becfacac078c06/flask-3.0.3-py3-none-any.whl"
+    },
+    "flask-3.1.3-py3-none-any.whl": {
+      "sha256": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c",
+      "url": "https://files.pythonhosted.org/packages/7f/9c/34f6962f9b9e9c71f6e5ed806e0d0ff03c9d1b0b2340088a0cf4bce09b18/flask-3.1.3-py3-none-any.whl"
+    },
+    "flask_sqlalchemy-3.1.1-py3-none-any.whl": {
+      "sha256": "4ba4be7f419dc72f4efd8802d69974803c37259dd42f3913b0dcf75c9447e0a0",
+      "url": "https://files.pythonhosted.org/packages/1d/6a/89963a5c6ecf166e8be29e0d1bf6806051ee8fe6c82e232842e3aeac9204/flask_sqlalchemy-3.1.1-py3-none-any.whl"
+    },
+    "greenlet-3.1.1-cp312-cp312-win_amd64.whl": {
+      "sha256": "7124e16b4c55d417577c2077be379514321916d5790fa287c9ed6f23bd2ffd01",
+      "url": "https://files.pythonhosted.org/packages/43/21/a5d9df1d21514883333fc86584c07c2b49ba7c602e670b174bd73cfc9c7f/greenlet-3.1.1-cp312-cp312-win_amd64.whl"
+    },
+    "greenlet-3.1.1-cp38-cp38-win32.whl": {
+      "sha256": "8b8b36671f10ba80e159378df9c4f15c14098c4fd73a36b9ad715f057272fbef",
+      "url": "https://files.pythonhosted.org/packages/86/97/2c86989ca4e0f089fbcdc9229c972a01ef53abdafd5ae89e0f3dcdcd4adb/greenlet-3.1.1-cp38-cp38-win32.whl"
+    },
+    "importlib_metadata-8.5.0-py3-none-any.whl": {
+      "sha256": "45e54197d28b7a7f1559e60b95e7c567032b602131fbd588f1497f47880aa68b",
+      "url": "https://files.pythonhosted.org/packages/a0/d9/a1e041c5e7caa9a05c925f4bdbdfb7f006d1f74996af53467bc394c97be7/importlib_metadata-8.5.0-py3-none-any.whl"
+    },
+    "itsdangerous-2.2.0-py3-none-any.whl": {
+      "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef",
+      "url": "https://files.pythonhosted.org/packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl"
+    },
+    "jinja2-3.1.6-py3-none-any.whl": {
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl"
+    },
+    "markupsafe-3.0.3-cp312-cp312-win_amd64.whl": {
+      "sha256": "26a5784ded40c9e318cfc2bdb30fe164bdb8665ded9cd64d500a34fb42067b1c",
+      "url": "https://files.pythonhosted.org/packages/aa/5b/bec5aa9bbbb2c946ca2733ef9c4ca91c91b6a24580193e891b5f7dbe8e1e/markupsafe-3.0.3-cp312-cp312-win_amd64.whl"
+    },
+    "sqlalchemy-2.0.44-py3-none-any.whl": {
+      "sha256": "19de7ca1246fbef9f9d1bff8f1ab25641569df226364a0e40457dc5457c54b05",
+      "url": "https://files.pythonhosted.org/packages/9c/5e/6a29fa884d9fb7ddadf6b69490a9d45fded3b38541713010dad16b77d015/sqlalchemy-2.0.44-py3-none-any.whl"
+    },
+    "typing_extensions-4.13.2-py3-none-any.whl": {
+      "sha256": "a439e7c04b49fec3e5d3e2beaa21755cadbbdc391694e28ccdd36ca4a1408f8c",
+      "url": "https://files.pythonhosted.org/packages/8b/54/b1ae86c0973cc6f0210b53d508ca3641fb6d0c56823f288d108bc7ab3cc8/typing_extensions-4.13.2-py3-none-any.whl"
+    },
+    "waitress-3.0.0-py3-none-any.whl": {
+      "sha256": "2a06f242f4ba0cc563444ca3d1998959447477363a2d7e9b8b4d75d35cfd1669",
+      "url": "https://files.pythonhosted.org/packages/5b/a9/485c953a1ac4cb98c28e41fd2c7184072df36bbf99734a51d44d04176878/waitress-3.0.0-py3-none-any.whl"
+    },
+    "waitress-3.0.2-py3-none-any.whl": {
+      "sha256": "c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e",
+      "url": "https://files.pythonhosted.org/packages/8d/57/a27182528c90ef38d82b636a11f606b0cbb0e17588ed205435f8affe3368/waitress-3.0.2-py3-none-any.whl"
+    },
+    "werkzeug-3.0.6-py3-none-any.whl": {
+      "sha256": "1bc0c2310d2fbb07b1dd1105eba2f7af72f322e1e455f2f93c993bee8c8a5f17",
+      "url": "https://files.pythonhosted.org/packages/6c/69/05837f91dfe42109203ffa3e488214ff86a6d68b2ed6c167da6cdc42349b/werkzeug-3.0.6-py3-none-any.whl"
+    },
+    "werkzeug-3.1.4-py3-none-any.whl": {
+      "sha256": "2ad50fb9ed09cc3af22c54698351027ace879a0b60a3b5edf5730b2f7d876905",
+      "url": "https://files.pythonhosted.org/packages/2f/f9/9e082990c2585c744734f85bec79b5dae5df9c974ffee58fe421652c8e91/werkzeug-3.1.4-py3-none-any.whl"
+    },
+    "zipp-3.20.2-py3-none-any.whl": {
+      "sha256": "a817ac80d6cf4b23bf7f2828b7cabf326f15a001bea8b1f9b49631780ba28350",
+      "url": "https://files.pythonhosted.org/packages/62/8b/5ba542fa83c90e09eac972fc9baca7a88e7e7ca4b221a89251954019308b/zipp-3.20.2-py3-none-any.whl"
+    }
+  }
+}
