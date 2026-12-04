@@ -1,0 +1,151 @@
+name: CoursePilot Windows portable build
+
+run-name: CoursePilot ${{ inputs.package_label }} from ${{ inputs.source_ref || github.ref_name }}
+
+# GitHub's first web dispatch requires this workflow to reach the default branch
+# through review. A feature-branch commit alone does not register the UI button.
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: 'Source branch/tag/SHA; empty = selected workflow commit'
+        type: string
+        required: false
+        default: coursepilot-v1.6
+      package_label:
+        description: 'Filename label only (letters, numbers, dot, dash, underscore)'
+        type: string
+        required: true
+        default: 1.6-ci
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coursepilot-windows-${{ github.ref }}-${{ inputs.source_ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build, test and package on Windows
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CP_SOURCE_REF: ${{ inputs.source_ref }}
+      CP_PACKAGE_LABEL: ${{ inputs.package_label }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      PYTHONDONTWRITEBYTECODE: '1'
+
+    steps:
+      - name: Preserve committed source bytes
+        run: |
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot configure Git line endings.' }
+
+      - name: Check out automation at the dispatched commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: automation
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            CoursePilot/ci
+            .github/workflows
+
+      - name: Check out the source to build
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /CoursePilot/AGENTS.md
+            /CoursePilot/使用说明.txt
+            /CoursePilot/源码/
+
+      # This Python only drives the build. Neither shipped runtime comes from PATH.
+      - name: Select the build Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+          check-latest: false
+
+      - name: Check prerequisites and record provenance
+        run: |
+          & ./automation/CoursePilot/ci/Build.ps1 -Phase Prepare -SourceCheckout "$env:GITHUB_WORKSPACE/source" -LogDirectory "$env:GITHUB_WORKSPACE/logs"
+
+      - name: Compile the C# 5 and .NET Framework EXE
+        timeout-minutes: 5
+        run: |
+          & ./automation/CoursePilot/ci/Build.ps1 -Phase Compile -SourceCheckout "$env:GITHUB_WORKSPACE/source" -LogDirectory "$env:GITHUB_WORKSPACE/logs"
+
+      - name: Assemble and smoke-test both locked Python runtimes
+        timeout-minutes: 15
+        run: |
+          & ./automation/CoursePilot/ci/Build.ps1 -Phase Runtime -SourceCheckout "$env:GITHUB_WORKSPACE/source" -LogDirectory "$env:GITHUB_WORKSPACE/logs"
+
+      - name: Run all 15 regression programs with both bundled interpreters
+        timeout-minutes: 15
+        run: |
+          & ./automation/CoursePilot/ci/Build.ps1 -Phase Test -SourceCheckout "$env:GITHUB_WORKSPACE/source" -LogDirectory "$env:GITHUB_WORKSPACE/logs"
+
+      - name: Package ZIP and verify CRC and SHA-256
+        id: package
+        timeout-minutes: 5
+        run: |
+          python ./automation/CoursePilot/ci/package.py --source-root "$env:GITHUB_WORKSPACE/source/CoursePilot" --dist "$env:GITHUB_WORKSPACE/source/CoursePilot/源码/dist" --output "$env:GITHUB_WORKSPACE/artifacts" --label "$env:CP_PACKAGE_LABEL" --metadata "$env:GITHUB_WORKSPACE/logs/build-info.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Packaging or checksum verification failed.' }
+
+      - name: Upload the complete portable package and checksums
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CoursePilot-Windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+          overwrite: false
+
+      - name: Write download and acceptance summary
+        env:
+          PACKAGE_NAME: ${{ steps.package.outputs.zip_name }}
+          PACKAGE_SHA256: ${{ steps.package.outputs.zip_sha256 }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          $info = Get-Content -Raw -Encoding utf8 ./logs/build-info.json | ConvertFrom-Json
+          @"
+          ## CoursePilot cloud build passed
+
+          - Source commit: ``$($info.source_sha)``
+          - Workflow commit: ``$($info.workflow_sha)``
+          - C# 5 gate; .NET Framework 4.8 reference assemblies; AnyCPU EXE.
+          - 15 regression programs / 17 executions, including both packaged Pythons.
+          - Package: ``$env:PACKAGE_NAME``
+          - Package SHA-256: ``$env:PACKAGE_SHA256``
+          - [Download artifact]($env:ARTIFACT_URL) (retained for 30 days).
+
+          Extract the artifact ZIP, verify the inner package ZIP against its .sha256,
+          then fully extract that package. Keep the EXE beside runtime/.
+
+          **Windows 7 SP1 acceptance: PENDING.** This Windows Server 2022 run does
+          not verify Windows 7 or real campus AI connectivity. See CoursePilot/ci/README.md.
+          "@ | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+
+      - name: Upload diagnostic logs even after a failure
+        if: ${{ always() && !cancelled() && hashFiles('logs/**') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CoursePilot-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: logs/
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: false
